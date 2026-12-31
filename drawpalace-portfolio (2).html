@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawpalace | Portofolio Ilustrasi</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Jost:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1f4fbf;--red:#d62839;--ink:#17336b;--soft:#e8eefb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Jost,system-ui,sans-serif;color:var(--ink);background:var(--soft);padding:24px}
+.binder{max-width:1100px;margin:auto;background:var(--blue);border-radius:18px;padding:16px;box-shadow:0 20px 50px #17336b40}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;padding-left:40px}
+nav button{font:600 15px Jost,sans-serif;border:0;border-radius:10px 10px 0 0;padding:10px 18px;background:#8fb0f0;color:var(--ink);cursor:pointer}
+nav button[aria-selected="true"]{background:#fff;color:var(--red)}
+.paper{position:relative;min-height:70vh;border-radius:10px;padding:40px 32px 40px 72px;background:repeating-linear-gradient(#fff 0 31px,#d5e2fa 31px 32px)}
+.paper::before{content:"";position:absolute;top:0;bottom:0;left:52px;width:2px;background:var(--red)}
+.rings{position:absolute;left:-12px;top:30px;bottom:30px;width:42px;display:flex;flex-direction:column;justify-content:space-between}
+.rings i{height:12px;border-radius:8px;background:linear-gradient(#fff,#8fa3c8);box-shadow:0 3px 4px #0005}
+section{display:none}
+section.active{display:block;animation:flip .35s ease}
+@keyframes flip{from{opacity:0;transform:translateX(16px)}}
+h1{font:700 clamp(3rem,10vw,6rem)/1 Caveat,cursive;color:var(--blue)}
+h2{font:700 2.6rem Caveat,cursive;color:var(--red);margin-bottom:16px}
+p{line-height:1.7;margin:10px 0}
+.btn{display:inline-block;margin-top:16px;padding:12px 24px;border:0;border-radius:8px;background:var(--red);color:#fff;font:600 16px Jost,sans-serif;cursor:pointer}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{border:2px solid var(--blue);background:#fff;color:var(--ink);border-radius:20px;padding:6px 16px;font:inherit;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px}
+.photo{position:relative;background:#fff;border:0;padding:10px;box-shadow:0 6px 18px #17336b33;transform:rotate(-1.5deg);transition:transform .2s;cursor:pointer;font:700 1.4rem Caveat,cursive;color:var(--ink)}
+.photo:nth-child(even){transform:rotate(1.5deg)}
+.photo:hover{transform:scale(1.04)}
+.photo::before{content:"";position:absolute;top:-9px;left:28%;width:44%;height:20px;background:#d62839b0}
+.photo:nth-child(even)::before{background:#1f4fbfb0}
+.frame{display:grid;place-items:center;aspect-ratio:3/4;background:var(--soft);font:400 14px Jost,sans-serif;overflow:hidden}
+.frame img{width:100%;height:100%;object-fit:cover}
+ul.list{list-style:none;max-width:600px}
+ul.list li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:2px dashed var(--blue)}
+.note{background:var(--soft);border-left:4px solid var(--red);padding:12px 16px;margin-top:20px;max-width:600px}
+a{color:var(--blue);overflow-wrap:anywhere}
+dialog{margin:auto;border:0;border-radius:12px;padding:12px;max-width:min(92vw,800px);text-align:center}
+dialog::backdrop{background:#0b1a3ccc}
+dialog img{display:block;max-width:100%;max-height:75vh;margin:auto}
+footer{color:#fff;text-align:center;padding-top:14px;font-size:14px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+li s{color:#8a93ad;font-weight:300;font-size:.85em;margin-right:10px}li b{white-space:nowrap}
+@media(min-width:900px){
+ .paper.spread{display:grid;grid-template-columns:1fr 1fr;column-gap:96px;align-items:start}
+ .paper.spread .rings{left:calc(50% - 26px);width:52px}
+ .paper.spread::after{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 30px);width:60px;background:linear-gradient(90deg,transparent,#17336b33,transparent)}
+ .rings{z-index:1}
+ .spread .gallery{grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:900px){
+ .binder.wide{max-width:1440px}
+ .paper.spread.wide{grid-template-columns:minmax(0,62fr) minmax(0,38fr)}
+ .paper.spread.wide .rings{left:calc(62% - 30px)}
+ .paper.spread.wide::after{left:calc(62% - 34px)}
+ .spread.wide .gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px}
+}
+@media(max-width:640px){
+ body{padding:8px}
+ .binder{padding:8px}
+ nav{justify-content:flex-start;padding-left:0}
+ nav button{flex:1;padding:9px 6px;font-size:13px}
+ .paper{padding:28px 14px 28px 38px}
+ .paper::before{left:28px}
+ .rings{left:-8px;width:28px}
+ .gallery{grid-template-columns:repeat(2,1fr);gap:18px 12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="binder">
+<nav role="tablist">
+  <button data-tab="beranda">Beranda</button>
+  <button data-tab="galeri">Galeri</button>
+  <button data-tab="harga">Harga</button>
+  <button data-tab="tos">ToS</button>
+  <button data-tab="kontak">Kontak</button>
+</nav>
+<main class="paper">
+  <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <section id="beranda">
+    <h1>Drawpalace</h1>
+    <h2>Ilustrator karakter</h2>
+    <p>Halo! Selamat datang di portofolioku. Aku menggambar ilustrasi karakter dengan perhatian pada detail, terutama mata dan ekspresi.</p>
+    <button class="btn" data-go="galeri">Lihat karyaku</button>
+  </section>
+
+  <section id="galeri">
+    <h2>Galeri</h2>
+    <div class="filters"></div>
+    <div class="gallery"></div>
+  </section>
+
+  <section id="harga">
+    <h2>Promo diskon 40%</h2>
+    <p><b>Hanya untuk 3 pembeli pertama!</b></p>
+    <ul class="list">
+      <li><span>Headshot</span><b><s>100K</s>60K</b></li>
+      <li><span>Bust up</span><b><s>150K</s>90K</b></li>
+      <li><span>Knee up</span><b><s>200K</s>120K</b></li>
+      <li><span>Full body</span><b><s>250K</s>150K</b></li>
+    </ul>
+    <div class="note">Semua paket sudah termasuk drawing timelapse, PNG, CSP, dan PSD.</div>
+    <p>Syarat promo: beri testimoni jujur dan hasil boleh masuk portofolio. 1 karakter, background polos, pemakaian pribadi.</p>
+    <button class="btn" data-go="kontak">Pesan sekarang</button>
+  </section>
+
+  <section id="tos">
+    <h2>Ketentuan komisi</h2>
+    <ul class="list">
+      <li>Kirim referensi (jika ada), lalu bayar DP 50%.</li>
+      <li>Pengerjaan 3–10 hari, tergantung kerumitan.</li>
+      <li>Revisi maksimal 2 kali, hanya saat proses lineart.</li>
+      <li>Pelunasan setelah selesai, sebelum file dikirim.</li>
+      <li>DP tidak kembali jika batal setelah sketsa dikerjakan. Uang kembali penuh jika artist yang membatalkan.</li>
+      <li>Pemakaian pribadi. Komersial harus disepakati dulu.</li>
+      <li>Dilarang menjual ulang, mengklaim karya, membuat NFT, atau melatih AI.</li>
+      <li>Hasil bisa dipajang di portofolio, kecuali diminta privat.</li>
+    </ul>
+    <div class="note">Pembayaran: Dana, QRIS, Shopee, Bank.<br>Tidak menerima: NSFW, furry, gore.</div>
+  </section>
+
+  <section id="kontak">
+    <h2>Hubungi aku</h2>
+    <ul class="list" id="contacts"></ul>
+  </section>
+</main>
+<footer>© <span id="year"></span> Drawpalace</footer>
+</div>
+<dialog><img alt=""><p></p><button class="btn">Tutup</button></dialog>
+
+<script>
+/* ========= ISI BAGIAN INI ========= */
+// src: lokasi gambar, contoh "img/karya1.png"
+const karya = [
+  {judul:"Karya 1", jenis:"Headshot",  src:"headshot-01.png"},
+  {judul:"Karya 2", jenis:"Headshot",  src:"headshot-02.jpg"},
+  {judul:"Karya 3", jenis:"Bust up",   src:"bust-up-1.png"},
+  {judul:"Karya 4", jenis:"Bust up",   src:"bust-up-2.png"},
+  {judul:"Karya 5", jenis:"Knee up",   src:"knee-up-1.png"},
+  {judul:"Karya 6", jenis:"Knee up",   src:"knee-up-2.png"},
+  {judul:"Karya 7", jenis:"Full body", src:"full-body-01.png"},
+  {judul:"Karya 8", jenis:"Full body", src:"full-body-02.png"}
+];
+// nilai: teks yang tampil, link: alamat lengkap
+const kontak = [
+  {nama:"Email",     nilai:"kripikjojo@gmail.com", link:"kripikjojo@gmail.com"},   // link: "mailto:alamat@email.com"
+  {nama:"Instagram", nilai:"@Drawpalace01", link:"http://instagram.com/Drawpalace01"},
+  {nama:"Pixiv",     nilai:"drawpalace", link:"https://www.pixiv.net/en/users/86903979"},
+  {nama:"Facebook",  nilai:"Saya Ini", link:"https://web.facebook.com/alif.angga.180"},
+  {nama:"Discord",   nilai:"rangga1854", link:""}
+];
+/* ================================== */
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const el = (tag, props={}) => Object.assign(document.createElement(tag), props);
+
+const pairs = [
+  {ids:["galeri","harga"], label:"Galeri & Harga"},
+  {ids:["tos","kontak"],   label:"ToS & Kontak"}
+];
+const nama = {beranda:"Beranda", galeri:"Galeri", harga:"Harga", tos:"ToS", kontak:"Kontak"};
+const lebar = matchMedia("(min-width:900px)");
+let halaman = "beranda";
+lebar.onchange = () => buka(halaman);
+function buka(id){
+  if(!document.getElementById(id)?.matches("section")) id = "beranda";
+  halaman = id;
+  const pasangan = lebar.matches && pairs.find(p => p.ids.includes(id));
+  const tampilkan = pasangan ? pasangan.ids : [id];
+  $(".paper").classList.toggle("spread", !!pasangan);
+  const lapang = !!pasangan && pasangan.ids[0] === "galeri";
+  $(".paper").classList.toggle("wide", lapang);
+  $(".binder").classList.toggle("wide", lapang);
+  $$("section").forEach(s => s.classList.toggle("active", tampilkan.includes(s.id)));
+  $$("nav button").forEach(b => {
+    const t = b.dataset.tab;
+    const p = pairs.find(p => p.ids.includes(t));
+    b.hidden = lebar.matches && !!p && p.ids[1] === t;
+    b.textContent = lebar.matches && p ? p.label : nama[t];
+    b.setAttribute("aria-selected", tampilkan.includes(t));
+  });
+}
+$$("[data-tab],[data-go]").forEach(b => b.onclick = () => {
+  const id = b.dataset.tab || b.dataset.go;
+  buka(id);
+  history.replaceState(null, "", "#" + id);
+});
+
+const dialog = $("dialog");
+function tampil(filter){
+  $(".gallery").replaceChildren(...karya
+    .filter(k => filter === "Semua" || k.jenis === filter)
+    .map(k => {
+      const kartu = el("button", {className:"photo"});
+      const frame = el("span", {className:"frame"});
+      const img = el("img", {alt:k.judul, loading:"lazy"});
+      if(k.src) img.src = k.src;
+      frame.append(k.src ? img : "Gambar belum diisi");
+      if(k.src) img.onerror = () => frame.textContent = "Gambar tidak ditemukan";
+      kartu.append(frame, k.judul);
+      kartu.onclick = () => {
+        if(!k.src) return;
+        dialog.querySelector("img").src = k.src;
+        dialog.querySelector("p").textContent = k.judul + " · " + k.jenis;
+        dialog.showModal();
+      };
+      return kartu;
+    }));
+  $$(".filters button").forEach(b => b.setAttribute("aria-pressed", b.textContent === filter));
+}
+["Semua","Headshot","Bust up","Knee up","Full body"].forEach(f =>
+  $(".filters").append(el("button", {textContent:f, onclick:() => tampil(f)})));
+
+kontak.forEach(k => {
+  const li = el("li");
+  const isi = k.link ? el("a", {href:k.link, target:"_blank", rel:"noopener", textContent:k.nilai || k.link})
+                     : el("span", {textContent:k.nilai || "—"});
+  li.append(el("b", {textContent:k.nama}), isi);
+  $("#contacts").append(li);
+});
+
+dialog.querySelector("button").onclick = () => dialog.close();
+dialog.onclick = e => { if(e.target === dialog) dialog.close(); };
+$("#year").textContent = new Date().getFullYear();
+tampil("Semua");
+buka(location.hash.slice(1));
+</script>
+</body>
+</html>
